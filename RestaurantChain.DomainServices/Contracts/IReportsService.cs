@@ -6,7 +6,7 @@
 public interface IReportsService
 {
     /// <summary>
-    /// Отчет по блдам за период
+    /// Отчет по группам блюд за период
     /// </summary>
     /// <param name="startDate"></param>
     /// <param name="endDate"></param>

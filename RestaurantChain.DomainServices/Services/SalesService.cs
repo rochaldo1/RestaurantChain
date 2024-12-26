@@ -21,7 +21,7 @@ internal class SalesService : ISalesService
             return Array.Empty<SalesView>();
         }
 
-        return _unitOfWork.SalesRepository.List(restaurantId, from, to);
+        return _unitOfWork.SalesRepository.List(restaurantId, from?.Date, to?.Date.AddDays(1).AddSeconds(-1));
     }
 
     public int Create(Sales sales)

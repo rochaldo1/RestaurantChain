@@ -20,11 +20,11 @@ internal sealed class ReportsRepository : RepositoryBase, IReportsRepository
         const string query = @"
 select
    r.restaurant_name as RestaurantName,
-   date_trunc('day', s.sale_date) as Date,
+   s.sale_date as Date,
    god.group_name as GroupName,
    d.dish_name as DishName,
    SUM(s.price * s.quantity) as Price,
-   COUNT(*) as SaleCount
+   SUM(quantity) as SaleCount
 from sales s
    inner join public.dishes d on d.id = s.dish_id
    inner join public.groups_of_dishes god on god.id = d.group_id
@@ -34,12 +34,12 @@ where
     s.sale_date <= @To
 group by
    r.restaurant_name,
-   date_trunc('day', s.sale_date),
+   s.sale_date,
    god.group_name,
    d.dish_name
 order by
    r.restaurant_name, 
-   date_trunc('day', s.sale_date),
+   s.sale_date,
    god.group_name,
    d.dish_name";
         IEnumerable<DishesSumByPeriodDb> entities = Connection.Query<DishesSumByPeriodDb>(
@@ -58,9 +58,9 @@ order by
         const string query = @"
 select
    r.restaurant_name as RestaurantName,
-   date_trunc('day', s.sale_date) as Date,
+   s.sale_date as Date,
    SUM(s.price*s.quantity) as Price,
-   COUNT(*) as SaleCount
+   SUM(quantity) as SaleCount
 from sales s
    inner join restaurants r on r.id = s.restaurant_id
    inner join public.dishes d on d.id = s.dish_id
@@ -69,7 +69,7 @@ where
     s.sale_date <= @To
 group by
    r.restaurant_name,
-   date_trunc('day', s.sale_date)";
+   s.sale_date";
         IEnumerable<RestaurantSumByPeriodDb> entities = Connection.Query<RestaurantSumByPeriodDb>(
             query,
             new
