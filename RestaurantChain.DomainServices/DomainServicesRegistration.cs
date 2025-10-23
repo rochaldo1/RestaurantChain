@@ -2,6 +2,8 @@
 
 using RestaurantChain.DomainServices.Contracts;
 using RestaurantChain.DomainServices.Services;
+using RestaurantChain.DomainServices.StreetHandlers.Queries.GetStreet;
+using RestaurantChain.Repository.Repositories;
 
 namespace RestaurantChain.DomainServices;
 
@@ -31,5 +33,9 @@ public static class DomainServicesRegistration
         services.AddSingleton<IReportsService, ReportsService>();
         services.AddSingleton<IMenuService, MenuService>();
         services.AddSingleton<IRolesService, RolesService>();
+
+        MediatRServiceConfiguration config = new();
+        config.RegisterServicesFromAssemblies(typeof(GetStreetQueryInternalHandler).Assembly);
+        services.AddMediatR(config);
     }
 }

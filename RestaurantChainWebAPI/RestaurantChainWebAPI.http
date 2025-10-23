@@ -1,0 +1,6 @@
+@RestaurantChainWebAPI_HostAddress = http://localhost:5069
+
+GET {{RestaurantChainWebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

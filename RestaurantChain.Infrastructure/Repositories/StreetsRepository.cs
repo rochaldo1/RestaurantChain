@@ -98,4 +98,34 @@ internal sealed class StreetsRepository : RepositoryBase, IStreetsRepository
 
         return entities.Select(x => x.ToDomain()).ToArray();
     }
+
+    public Task<int> CreateAsync(Streets entity, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task DeleteAsync(int id, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<Streets> GetAsync(string streetName, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<Streets> GetAsync(int id, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task<IReadOnlyCollection<Streets>> ListAsync(CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
+
+    public Task UpdateAsync(Streets entity, CancellationToken cancellationToken)
+    {
+        throw new NotImplementedException();
+    }
 }
